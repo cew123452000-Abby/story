@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>國小二至五年級故事教學與讀寫脈絡備課網</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper-bright: #faf8f3;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* 2. Non-Latin & Traditional Chinese Typography Overrides */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #3d5939;
+      --warning: #8a6f48;
+      --focus: #4a5d46;
+
+      --moss-tint: #e2e7df;
+      --cinnabar-tint: #f2e2de;
+      --ochre-tint: #efe6d5;
+
+      /* Dashboard / Explorer Type Scale tuned for Chinese legibility */
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.16vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Folio Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .kicker-zh {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      text-transform: none;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Multi-Page Navigation Folio Strip */
+    .folio-nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-xl);
+    }
+
+    .folio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .folio-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .folio-tab:hover {
+      background: var(--surface-container-high);
+    }
+
+    .folio-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .folio-tab .tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.8;
+    }
+
+    .folio-tab.is-active .tab-num {
+      color: var(--on-primary);
+      opacity: 1;
+    }
+
+    .view-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .view-mode-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .view-mode-btn[aria-pressed="true"] {
+      background: var(--moss-tint);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Page Panels */
+    .folio-page {
+      display: none;
+      animation: pageReveal var(--dur-long) var(--ease-out) both;
+    }
+
+    .folio-page.is-visible {
+      display: block;
+    }
+
+    body.is-all-pages .folio-page {
+      display: block;
+      margin-bottom: var(--space-2xl);
+      padding-bottom: var(--space-2xl);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    body.is-all-pages .folio-page:last-of-type {
+      border-bottom: none;
+      margin-bottom: var(--space-lg);
+    }
+
+    body.is-all-pages .pager-bar {
+      display: none;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Typography & Section Headings */
+    .page-header-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .page-subtitle {
+      font-size: var(--body-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .section-block {
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Kiln Washi Cards & Asymmetric Grids */
+    .grid-2-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card.is-moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card.is-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card.is-paper {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .card-note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tags & Badges */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .kiln-tag {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+
+    .kiln-tag.is-focal {
+      background: var(--cinnabar-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .kiln-tag.is-moss {
+      background: var(--moss-tint);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Direct Quotes & Textbook Excerpts */
+    .quote-box {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    .quote-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.03125rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quote-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Reading-Writing Points (Separated Explicitly) */
+    .rw-point-block {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .rw-point-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+
+    .rw-point-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .rw-point-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .rw-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    @container (max-width: 620px) {
+      .rw-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Lists */
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .clean-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sentence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .sentence-list li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-paper-bright);
+      border-bottom: var(--rule-linen);
+      font-size: 0.9375rem;
+    }
+
+    .sentence-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      padding-top: 0.15rem;
+    }
+
+    /* Kiln Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.kiln-table thead th {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+
+    table.kiln-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    table.kiln-table tbody tr.is-dimmed {
+      opacity: 0.45;
+    }
+
+    table.kiln-table tbody td.is-highlighted {
+      background: var(--moss-tint);
+      font-weight: 500;
+    }
+
+    /* Interactive Components */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary:disabled, .btn-primary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Story Reorder (Grade 2) */
+    .order-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      margin-bottom: var(--space-sm);
+    }
+
+    .order-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+
+    .order-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      margin-top: var(--space-sm);
+      border-left: 3px solid var(--secondary);
+      background: var(--moss-tint);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner.is-warn {
+      border-left-color: var(--tertiary);
+      background: var(--cinnabar-tint);
+    }
+
+    /* Interactive Staircase (Grade 3) */
+    .staircase-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+
+    .stair-step {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-top: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .stair-step.step-3 {
+      border-top-color: var(--tertiary);
+      background: var(--cinnabar-tint);
+    }
+
+    .stair-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stair-step.step-3 .stair-label {
+      color: var(--tertiary);
+    }
+
+    /* Interactive SVG Spectrum (Page 1) */
+    .spectrum-wrap {
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .spectrum-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 150px;
+    }
+
+    .spectrum-node {
+      cursor: pointer;
+    }
+
+    /* Word Chips (Grade 5) */
+    .vocab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .char-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 var(--space-xs);
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* PLC Notes & Checklist (Page 6) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .kiln-input, .kiln-textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper-bright);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .kiln-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper-bright);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-top: 0.2rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Bottom Pager */
+    .pager-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+    }
+
+    .pager-status {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .site-footer {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .grid-2-asym, .grid-2-equal, .rw-split {
+        grid-template-columns: 1fr;
+      }
+      .staircase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .page-header-block {
+        grid-template-columns: 1fr;
+      }
+      .folio-tabs {
+        width: 100%;
+      }
+      .folio-tab {
+        flex: 1 1 calc(50% - var(--space-sm));
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">CURRICULUM FOLIO · GRADE 02–05 MANDARIN READING &amp; WRITING</p>
+        <h1 class="display-title">國小二至五年級故事教學與讀寫脈絡備課網</h1>
+        <p class="subhead-moss">從「線性敘事」到「藉物抒情」——二至五年級第十一課課文讀寫實例拆解與備課社群研習手冊</p>
+        <div class="masthead-meta">
+          <span>適用對象：國小國語文領域教師與備課社群</span>
+          <span>涵蓋課次：二上《遠方來的黑皮》・三上《巨人的花園》・四上《美食島》・五上《耶誕禮物》</span>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">故事讀寫</div>
+    </header>
+
+    <!-- Multi-Page Navigation Strip -->
+    <nav class="folio-nav-wrap" aria-label="多頁學習單元切換">
+      <div class="folio-tabs" role="tablist" aria-label="教學單元頁面">
+        <button type="button" class="folio-tab is-active" role="tab" id="tab-1" aria-selected="true" onclick="goToPage(1)">
+          <span class="tab-num">01</span>
+          <span>總說脈絡</span>
+        </button>
+        <button type="button" class="folio-tab" role="tab" id="tab-2" aria-selected="false" onclick="goToPage(2)">
+          <span class="tab-num">02</span>
+          <span>二上・遠方來的黑皮</span>
+        </button>
+        <button type="button" class="folio-tab" role="tab" id="tab-3" aria-selected="false" onclick="goToPage(3)">
+          <span class="tab-num">03</span>
+          <span>三上・巨人的花園</span>
+        </button>
+        <button type="button" class="folio-tab" role="tab" id="tab-4" aria-selected="false" onclick="goToPage(4)">
+          <span class="tab-num">04</span>
+          <span>四上・美食島</span>
+        </button>
+        <button type="button" class="folio-tab" role="tab" id="tab-5" aria-selected="false" onclick="goToPage(5)">
+          <span class="tab-num">05</span>
+          <span>五上・耶誕禮物</span>
+        </button>
+        <button type="button" class="folio-tab" role="tab" id="tab-6" aria-selected="false" onclick="goToPage(6)">
+          <span class="tab-num">06</span>
+          <span>統整與共備</span>
+        </button>
+      </div>
+      <button type="button" id="toggle-all-btn" class="view-mode-btn" aria-pressed="false" onclick="toggleAllPages()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="6" rx="1"></rect>
+          <rect x="3" y="14" width="18" height="6" rx="1"></rect>
+        </svg>
+        <span id="toggle-all-label">切換為全覽講義模式</span>
+      </button>
+    </nav>
+
+    <main id="main-content" class="page-grid">
+
+      <!-- =========================================================
+           PAGE 1: 總說二到五年級的故事教學重點
+           ========================================================= -->
+      <section class="folio-page is-visible" id="page-1" data-page="1" aria-labelledby="page1-title">
+        <div class="page-header-block">
+          <div>
+            <p class="kicker">PAGE 01 · OVERVIEW &amp; PEDAGOGICAL SPINE</p>
+            <h2 class="page-title" id="page1-title">總說：二到五年級故事教學的整體重點</h2>
+            <p class="page-subtitle">從低年級「依序說故事」起步，經中年級「結構轉折與視角轉換」，銜接高年級「間接推論與藉物抒情」</p>
+          </div>
+          <div class="tag-row">
+            <span class="kiln-tag is-moss">跨年級縱向脈絡</span>
+            <span class="kiln-tag">第十一課專題</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="kpi-label">STAGE 01 · 二年級</div>
+            <div class="kpi-value">線性四段式</div>
+            <div class="kpi-sub">開始 → 經過（1、2）→ 結果；觀察外表與動作</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">STAGE 02 · 三年級</div>
+            <div class="kpi-value">故事階梯圖</div>
+            <div class="kpi-sub">加入問題、高潮與解決；設計「經過二」曲折情節</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">STAGE 03 · 四年級</div>
+            <div class="kpi-value">先喜後憂轉折</div>
+            <div class="kpi-sub">樂悲串聯與結尾留白；第一人稱視角轉換同理</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">STAGE 04 · 五年級</div>
+            <div class="kpi-value">單線隱伏與揭曉</div>
+            <div class="kpi-sub">歐‧亨利式驚奇結局；線索推論情緒與藉物抒情</div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">01</span>三大縱向教學主軸</h3>
+          <div class="card-grid">
+            <article class="washi-card is-moss">
+              <h4 class="card-title">一、故事結構的縱向演進</h4>
+              <p class="card-note">從事件順序走向情節張力與敘事留白</p>
+              <ul class="clean-list">
+                <li><strong>二年級</strong>：建立線性時間與事件順序「開始 → 經過（1、2）→ 結果」，重在依序說出故事大意。</li>
+                <li><strong>三年級</strong>：進階至「故事階梯圖」（開始 → 問題出現 → 故事高潮 → 解決方法 → 結果），強調情節必須有衝突與反覆嘗試的「曲折變化」。</li>
+                <li><strong>四年級</strong>：在順敘法中掌握「先喜後憂、樂悲串聯」的轉折對比，並學習以「只問不答」的留白懸疑收束全文。</li>
+                <li><strong>五年級</strong>：跨入短篇小說領域，聚焦「單線隱伏、雙線揭曉」的歐‧亨利式驚奇結局，為六年級獨立創作故事與安排精采轉折鋪路。</li>
+              </ul>
+            </article>
+
+            <article class="washi-card">
+              <h4 class="card-title">二、人物刻畫與視角的深化</h4>
+              <p class="card-note">從外顯特徵走到內在心理與同理心</p>
+              <ul class="clean-list">
+                <li><strong>二年級</strong>：聚焦觀察主角的<strong>外表與動作</strong>特色，能用比喻與動作描寫讓讀者看見主角。</li>
+                <li><strong>三年級</strong>：加入<strong>人物對話、動作與表情</strong>，並透過「演小劇場」揣摩角色心情與語氣。</li>
+                <li><strong>四年級</strong>：結合<strong>表情、動作加語言</strong>，並進行<strong>第一人稱視角轉換</strong>（化身為小燈籠魚），培養同理心。</li>
+                <li><strong>五年級</strong>：學習從外顯線索（表情、動作、言語）<strong>間接推論並書寫人物情緒</strong>，不直接說破感受。</li>
+              </ul>
+            </article>
+
+            <article class="washi-card is-cinnabar">
+              <h4 class="card-title">三、寫作遷移的螺旋層次</h4>
+              <p class="card-note">從觀察寫物到藉物抒情的螺旋進階</p>
+              <ul class="clean-list">
+                <li><strong>二年級</strong>：觀察寫物（動物的兩種特色）與反義詞「串詞說故事」。</li>
+                <li><strong>三年級</strong>：看圖寫曲折故事（設計解決失敗後的「經過二」方法）與短句排比、擬人句型運用。</li>
+                <li><strong>四年級</strong>：特徵替代描寫（「借個名字來表達」）與第一人稱情感改寫。</li>
+                <li><strong>五年級</strong>：整合環境、動作、對話描寫，完成<strong>藉物抒情</strong>（《一份特別的禮物》寫出禮物背後的情意）。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">02</span>互動式故事結構演進光譜（點選年級節點預覽）</h3>
+          <div class="spectrum-wrap">
+            <svg class="spectrum-svg" viewBox="0 0 880 155" role="img" aria-label="二至五年級故事教學演進路徑圖">
+              <line x1="80" y1="68" x2="800" y2="68" stroke="var(--outline-variant)" stroke-width="2"></line>
+              <line x1="80" y1="68" x2="800" y2="68" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 4"></line>
+
+              <g class="spectrum-node" onclick="selectSpectrumGrade(2)" onkeydown="handleSpectrumKey(event, 2)" tabindex="0" role="button" aria-label="選取二年級遠方來的黑皮">
+                <circle id="spec-dot-2" cx="110" cy="68" r="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></circle>
+                <text id="spec-txt-2" x="110" y="73" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">二</text>
+                <text x="110" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">二上《遠方來的黑皮》</text>
+                <text x="110" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">線性四段式・外表動作</text>
+              </g>
+
+              <g class="spectrum-node" onclick="selectSpectrumGrade(3)" onkeydown="handleSpectrumKey(event, 3)" tabindex="0" role="button" aria-label="選取三年級巨人的花園">
+                <circle id="spec-dot-3" cx="340" cy="68" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></circle>
+                <text id="spec-txt-3" x="340" y="73" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">三</text>
+                <text x="340" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">三上《巨人的花園》</text>
+                <text x="340" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">故事階梯圖・曲折情節</text>
+              </g>
+
+              <g class="spectrum-node" onclick="selectSpectrumGrade(4)" onkeydown="handleSpectrumKey(event, 4)" tabindex="0" role="button" aria-label="選取四年級美食島">
+                <circle id="spec-dot-4" cx="560" cy="68" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></circle>
+                <text id="spec-txt-4" x="560" y="73" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">四</text>
+                <text x="560" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">四上《美食島》</text>
+                <text x="560" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">先喜後憂・視角轉換</text>
+              </g>
+
+              <g class="spectrum-node" onclick="selectSpectrumGrade(5)" onkeydown="handleSpectrumKey(event, 5)" tabindex="0" role="button" aria-label="選取五年級耶誕禮物">
+                <circle id="spec-dot-5" cx="780" cy="68" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></circle>
+                <text id="spec-txt-5" x="780" y="73" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">五</text>
+                <text x="780" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">五上《耶誕禮物》</text>
+                <text x="780" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">單線隱伏・藉物抒情</text>
+              </g>
+            </svg>
+            <div id="spectrum-detail" class="washi-card is-paper" style="margin-top: var(--space-md);">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;">
+                <div>
+                  <h4 id="spec-detail-title" class="card-title">二上《遠方來的黑皮》：建立時間順序與動物觀察</h4>
+                  <p id="spec-detail-body" class="prose" style="margin-bottom: 0;">以「開始 → 經過1 → 經過2 → 結果」整理事件脈絡，結合「觀察創作板」描寫外表與動作，並透過反義詞對比進行四段式串詞說故事。</p>
+                </div>
+                <button type="button" id="spec-jump-btn" class="btn-primary" onclick="goToPage(2)">前往該年級單元頁</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">03</span>童話與故事讀寫理論支點（備課社群共讀基礎）</h3>
+          <div class="grid-2-asym">
+            <div class="washi-card">
+              <h4 class="card-title">童話特質與角色塑造</h4>
+              <p class="prose">洪汛濤先生指出：「童話是一種以<strong>幻想、誇張、擬人</strong>為表現特徵的兒童文學形式。」它以兒童為對象，常透過純潔的動植物或孩子展現真善美，或將科普知識（如四上《美食島》的海洋塑膠議題）以童話形式傳遞。</p>
+              <ul class="clean-list">
+                <li><strong>常人體</strong>：貼近日常人類形象，卻具誇張與變形特質。</li>
+                <li><strong>擬人體</strong>：把動植物、物品、大自然當作人來寫（如黑面琵鷺「黑皮」、海洋動物與小燈籠魚）。</li>
+                <li><strong>超人體</strong>：具有神奇的魔力，一般人做不到（如童話中的巨人與季節魔力）。</li>
+              </ul>
+            </div>
+            <div class="washi-card is-moss">
+              <h4 class="card-title">讀寫結合的課堂實踐策略</h4>
+              <ul class="clean-list">
+                <li><strong>預測策略（讀故事 1）</strong>：根據文本線索推論後續發展（應用於五上《耶誕禮物》預測提問）。</li>
+                <li><strong>人物描寫讓主角活起來（讀故事 5）</strong>：整合神態、表情、動作、語言與環境描寫營造氛圍（三上《巨人的花園》至五上逐步深化）。</li>
+                <li><strong>故事三個起伏（寫故事心法）</strong>：反覆運用與幾次「問題 → 解決」推進情節，故事才會好看（三上「經過一、經過二」）。</li>
+                <li><strong>故事結構擴寫構思圖</strong>：運用「時間、背景、主角、發生什麼事、解決方法」五問泡泡圖，從前段擴寫至中段（經過1、2、3）與後段結局。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 2: 二年級上學期 第11課《遠方來的黑皮》
+           ========================================================= -->
+      <section class="folio-page" id="page-2" data-page="2" aria-labelledby="page2-title">
+        <div class="page-header-block">
+          <div>
+            <p class="kicker">PAGE 02 · GRADE 02 SEMESTER 1 · LESSON 11</p>
+            <h2 class="page-title" id="page2-title">二年級上學期 第十一課《遠方來的黑皮》</h2>
+            <p class="page-subtitle">建立線性敘事四段式順序，學習觀察動物的「外表」與「動作」特色及反義詞對比</p>
+          </div>
+          <div class="tag-row">
+            <span class="kiln-tag is-moss">記敘文（動物故事）</span>
+            <span class="kiln-tag">環境教育・品德教育</span>
+            <span class="kiln-tag">SDG 15 陸域生命</span>
+          </div>
+        </div>
+
+        <!-- 1. 教學目標 & 2. 教材分析 -->
+        <div class="section-block">
+          <div class="grid-2-asym">
+            <div>
+              <h3 class="section-heading"><span class="section-index">01</span>教學目標與核心素養</h3>
+              <div class="washi-card is-moss">
+                <p class="card-note">核心素養：國-E-C1（培養同理心、責任感與關懷自然生態）｜議題：環E2、品EJU1、SDG 15</p>
+                <ul class="clean-list">
+                  <li><strong>專注聆聽與表達（2-I-1）</strong>：專注聆聽提問，針對內容提出想法，以正確發音流利說出語意完整的話並尊重同學發言。</li>
+                  <li><strong>識字與部首歸納（3-I-2、4-I-1、4-I-2）</strong>：運用注音輔助識字，辨識「月」部（中間為兩橫）與「肉（⺼）」部（中間是點、挑）的形音義，並查出同部首的字。</li>
+                  <li><strong>反義詞辨識與運用</strong>：理解反義詞「寒冷／溫暖」、「歡樂／難過」的意思，並於句子與故事中正確運用。</li>
+                  <li><strong>敘事順序重述（5-I-4、5-I-6）</strong>：依照事件發生的順序（開始 → 經過 → 結果），描述黑皮飛來河口後過冬的情形。</li>
+                  <li><strong>觀察積累材料（6-I-2）</strong>：認真觀察動物外表與動作的特色，學習寫作描摹並美讀課文。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="section-heading"><span class="section-index">02</span>教材分析</h3>
+              <div class="washi-card">
+                <ul class="clean-list">
+                  <li><strong>文體與主角命名</strong>：記敘文（動物故事）。主角「黑皮」取自黑面琵鷺簡稱「黑琵」的諧音，拉近讀者距離，並以擬人視角說自己的故事。</li>
+                  <li><strong>主旨</strong>：藉由黑面琵鷺說自己的故事，讓大家能學習尊重、愛護大自然的動物。</li>
+                  <li><strong>課文大意</strong>：黑皮和同伴們飛過高山和海洋，從寒冷的北方來到溫暖的河口。他們從空中飛下來，找到魚，大家吃得好飽。黑皮看到身上有沙子，拍動翅膀把身上洗乾淨，同伴也一起幫忙。他們在河口快樂的生活，這裡充滿了歡笑聲。等天氣變得更暖時，他們會再次回到北方的故鄉。</li>
+                  <li><strong>課文賞析</strong>：每年秋天有許多候鳥飛來臺灣西部河口過冬。課文將黑皮好奇張望、看到身上有泥巴時慌張的模樣描寫生動，增加故事趣味性，引發讀者關懷與親自拜訪牠們的好奇心。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 教學內容 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">03</span>教學內容：認讀句段、美讀語氣與閱讀理解層次</h3>
+          <div class="grid-2-equal">
+            <div class="washi-card is-paper">
+              <h4 class="card-title">課文核心認讀句（八句脈絡）</h4>
+              <ol class="sentence-list">
+                <li><span class="sentence-num">01</span><span>遠方來的黑皮。</span></li>
+                <li><span class="sentence-num">02</span><span>黑皮穿著白色的大衣，戴著黑色的面具，飛起來就像美麗的舞者。</span></li>
+                <li><span class="sentence-num">03</span><span>他和同伴們飛過高山，越過海洋，從寒冷的北方，來到溫暖的河口。</span></li>
+                <li><span class="sentence-num">04</span><span>同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。過了一會兒，大家都吃得好飽！</span></li>
+                <li><span class="sentence-num">05</span><span>這時黑皮看到身上的大衣有沙子，著急的說：「我要快點把衣服洗乾淨。」</span></li>
+                <li><span class="sentence-num">06</span><span>他站在水中，用力的拍動翅膀。</span></li>
+                <li><span class="sentence-num">07</span><span>河口充滿了歡樂的聲音。</span></li>
+                <li><span class="sentence-num">08</span><span>等這裡的天氣變得更暖時，他們會再次越過海洋，飛過高山，回到思念的故鄉。</span></li>
+              </ol>
+            </div>
+
+            <div class="washi-card">
+              <h4 class="card-title">課文美讀語氣與閱讀理解提問設計</h4>
+              <p class="card-note">配合角色心情調整語速、聲調，搭配多層次閱讀提問</p>
+              <ul class="clean-list">
+                <li><strong>興奮好奇（聲調高）</strong>：「他好奇的東看西看，說：『這裡真的有好多魚呢！』」</li>
+                <li><strong>吃飽滿足（讀慢一點）</strong>：「過了一會兒，大家都吃得好飽！」</li>
+                <li><strong>慌張著急（讀快且緊湊）</strong>：「這時黑皮看到身上的大衣有沙子，著急的說：『我要快點把衣服洗乾淨。』」</li>
+                <li><strong>推論訊息（猜動物）</strong>：從「白色的大衣、黑色的面具、黑黑扁扁的大嘴」與插圖推測黑皮是黑面琵鷺（嘴巴像湯匙）。</li>
+                <li><strong>詮釋整合（路徑與相處）</strong>：比較去程「先飛過高山、再越過海洋」與返鄉「先越過海洋、再飛過高山」的相反路徑；找出同伴分享魚群、幫忙洗沙子的融洽證據。</li>
+                <li><strong>比較評估（生態行動）</strong>：思考若在黑面琵鷺棲息地蓋工廠的影響，並呼應課本第 121 頁：「這裡的食物多，環境也適合我們生存，請大家愛護大自然，讓我們能每年來臺灣過冬！」</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 故事教學重點 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">04</span>故事教學重點：線性四段式敘事與順序重組</h3>
+          <div class="table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th>敘事階段</th>
+                  <th>《遠方來的黑皮》事件示意（語文焦點「我會閱讀」）</th>
+                  <th>核心提問引導</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>開始</strong></td>
+                  <td>黑皮和同伴們從寒冷的北方來到溫暖的河口。</td>
+                  <td>黑皮從北方來到哪裡？（溫暖的河口）</td>
+                </tr>
+                <tr>
+                  <td><strong>經過 1</strong></td>
+                  <td>黑皮和同伴們在河口從空中飛下來抓魚，大家吃得好飽。</td>
+                  <td>黑皮從空中飛下來做什麼？（找魚吃）</td>
+                </tr>
+                <tr>
+                  <td><strong>經過 2</strong></td>
+                  <td>黑皮發現身上有沙子，站在水中洗澡，同伴也一起幫忙。</td>
+                  <td>黑皮發現身上有沙子，站在水中做什麼？（把衣服洗乾淨）</td>
+                </tr>
+                <tr>
+                  <td><strong>結果</strong></td>
+                  <td>黑皮和同伴在河口快樂的生活，等天氣變得更暖時，再飛回思念的故鄉。</td>
+                  <td>黑皮在這裡過著怎樣的生活？（快樂的生活）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="washi-card is-moss" style="margin-top: var(--space-md);">
+            <h4 class="card-title">習作六實例互動演練：《大花狗斑斑》故事順序重組</h4>
+            <p class="card-note">教冊引導學生依「開始 → 經過 → 結果」排列四張圖片故事，強化因果與時間順序，得出「不可以貪心」的道理。請試著調整下方段落順序並檢核：</p>
+            <div id="g2-order-list"></div>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn-primary" onclick="checkG2Order()">檢核故事順序</button>
+              <button type="button" class="btn-secondary" onclick="resetG2Order()">打亂重練</button>
+            </div>
+            <div id="g2-order-feedback" class="feedback-banner" hidden></div>
+          </div>
+        </div>
+
+        <!-- 5. 讀寫重點（兩個讀寫點分開呈現） -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">05</span>讀寫重點（分點拆解與課文／習作實例）</h3>
+
+          <!-- 讀寫點一 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（一）：觀察動物的「外表」與「動作」特色</h4>
+              <span class="rw-point-code">GRADE 02 · RW-POINT 01｜語文焦點「我會觀察」＋習作五</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="quote-box">
+                  <span class="quote-label">課文原句｜外表特色描寫</span>
+                  <p class="quote-text">「黑皮穿著白色的大衣，戴著黑色的面具，飛起來就像美麗的舞者。」</p>
+                  <p class="quote-note">分析：透過「白色大衣（羽毛）」、「黑色面具（黑臉）」與「美麗的舞者」比喻，描寫黑皮的毛色與外表，讓讀者能夠具體想像牠的樣子。</p>
+                </div>
+                <div class="quote-box">
+                  <span class="quote-label">課文原句｜動作特色描寫</span>
+                  <p class="quote-text">「同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。」</p>
+                  <p class="quote-note">分析：精準描寫「飛下來」、「伸進水中找魚吃」的連續動作，搭配「黑黑扁扁的大嘴」細節，讓讀者彷彿在現場看見黑面琵鷺覓食的模樣。</p>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">習作實例與寫作遷移（我會運用）</h5>
+                <ul class="clean-list">
+                  <li><strong>習作五大題實作</strong>：教師引導學生仔細觀察習作圖片中的兔子，先說出並填寫兔子的<strong>外表特徵</strong>（如衣服顏色、長耳朵、大門牙）與<strong>動作特色</strong>，根據問題提示寫出動物的特色。</li>
+                  <li><strong>觀察創作板運用（課本書末）</strong>：引導學生先想一想生活周遭常見的動物，再說出這個動物的「兩種特色」（外表＋動作）。</li>
+                  <li><strong>教冊示範句式</strong>：「鄰居家的小黃狗穿著黃衣服，總是不停的搖尾巴、吐舌頭。」</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 讀寫點二 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（二）：反義詞對比與「串詞說故事」</h4>
+              <span class="rw-point-code">GRADE 02 · RW-POINT 02｜語文焦點「認識詞語」＋亮點教學＋習作二、三</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="quote-box">
+                  <span class="quote-label">課文原句｜反義詞營造環境與心情對比</span>
+                  <p class="quote-text">「他和同伴們飛過高山，越過海洋，從<strong>寒冷</strong>的北方，來到<strong>溫暖</strong>的河口。」<br>「河口充滿了<strong>歡樂</strong>的聲音。」</p>
+                  <p class="quote-note">分析：聚焦「寒冷／溫暖」、「歡樂／難過」兩組反義詞，配合課文情境一起學習，讓學生感受環境冷暖變化與主角情緒對比。</p>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">習作實例與亮點教學「串詞說故事」</h5>
+                <ul class="clean-list">
+                  <li><strong>習作二、三大題</strong>：習作二寫出「肉（⺼）」部與「月」部的字；習作三先圈出句中錯誤的地方，再填寫適當的反義詞語。</li>
+                  <li><strong>課堂活動「猜猜詞語」</strong>：抽籤「寒冷、溫暖、歡樂、難過」並用畫圖演示讓同學猜詞。</li>
+                  <li><strong>亮點教學「串詞說故事」</strong>：黑板寫下這四個詞語，由四位學生接力各自任選一詞——第 1 人配天氣、地點與情節編出<strong>故事開始</strong>；第 2、3 人配物品、人物與情節編出<strong>故事經過 1、2</strong>；第 4 人用最後詞語編出<strong>故事結果</strong>，將詞彙運用直接嵌入四段式結構。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 3: 三年級上學期 第11課《巨人的花園》
+           ========================================================= -->
+      <section class="folio-page" id="page-3" data-page="3" aria-labelledby="page3-title">
+        <div class="page-header-block">
+          <div>
+            <p class="kicker">PAGE 03 · GRADE 03 SEMESTER 1 · LESSON 11</p>
+            <h2 class="page-title" id="page3-title">三年級上學期 第十一課《巨人的花園》</h2>
+            <p class="page-subtitle">運用「故事階梯圖」分析問題與高潮，在看圖寫故事中設計「經過二」的曲折情節</p>
+          </div>
+          <div class="tag-row">
+            <span class="kiln-tag is-moss">記敘文本（童話故事）</span>
+            <span class="kiln-tag">原著：奧斯卡‧王爾德</span>
+            <span class="kiln-tag">生命教育 生E5・生E6</span>
+          </div>
+        </div>
+
+        <!-- 1. 教學目標 & 2. 教材分析 -->
+        <div class="section-block">
+          <div class="grid-2-asym">
+            <div>
+              <h3 class="section-heading"><span class="section-index">01</span>教學目標與核心素養</h3>
+              <div class="washi-card is-moss">
+                <p class="card-note">核心素養：國-E-A2（邏輯思維與解決問題）、國-E-B1（體察他人感受）、國-E-C1（是非判斷與同理心）</p>
+                <ol class="clean-list">
+                  <li>從動畫與文本中聽取故事情節的訊息，並說出內容要點（1-II-3）。</li>
+                  <li>認識「乾枯」、「綻放」等由兩個同義字組成的詞語並分辨組合方式（4-II-5、Ab-II-7）。</li>
+                  <li>認識間隔號的使用時機，並在正確的位置標註間隔號（5-II-2、Ac-II-1）。</li>
+                  <li>運用仿寫、接寫等技巧，以「……免得……」表達自己的生活或活動經驗（2-II-2、Ac-II-2）。</li>
+                  <li>閱讀課文與習作故事，根據「故事階梯圖」分析內容要點並重述大意（5-II-6、Ad-II-2、Ba-II-1）。</li>
+                  <li>運用圖畫線索、故事階梯圖的技巧與人物對話、動作或表情，敘寫完整且曲折的故事（6-II-2、6-II-6）。</li>
+                </ol>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="section-heading"><span class="section-index">02</span>教材分析</h3>
+              <div class="washi-card">
+                <ul class="clean-list">
+                  <li><strong>故事四要素</strong>：地點全在「花園」裡；時間「從秋天到隔年春天」；人物只有「巨人和孩子們」；事件聚焦在「巨人封閉花園、開放花園所帶來的改變」。</li>
+                  <li><strong>象徵寓意</strong>：<strong>圍牆</strong>象徵巨人圍起的心牆；<strong>冷清的花園</strong>象徵巨人內心的孤獨；<strong>牆角的小洞</strong>象徵困境裡出現的機會。巨人最後領悟「分享才是生命重要的課題」，拆除圍牆找回快樂。</li>
+                  <li><strong>課文大意</strong>：巨人蓋了一座花園，發現孩子們進來遊玩，就築起高牆。花園少了孩子的笑聲，變得特別冷清，直到孩子們從小洞鑽進來，花園才又熱鬧起來。巨人領悟到沒有孩子的笑聲，就不會有快樂，於是拆掉圍牆，春天才隨著孩子的笑聲回到花園裡。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 教學內容 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">03</span>教學內容：花園前後對照、美讀語氣與詞語句型</h3>
+          <div class="grid-2-equal">
+            <div class="table-wrap" style="margin: 0;">
+              <table class="kiln-table">
+                <thead>
+                  <tr>
+                    <th>花園狀態</th>
+                    <th>花園的景象</th>
+                    <th>巨人的心情</th>
+                    <th>孩子們的心情</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>築起圍牆</strong></td>
+                    <td>樹枝乾枯、沒有花朵、鳥飛走了</td>
+                    <td>失望（天天盼著枯枝發芽、花兒綻放）</td>
+                    <td>失望（進不去，只好離開）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>拆掉圍牆</strong></td>
+                    <td>草綠了、花開了、小鳥飛來了</td>
+                    <td>愉悅（領悟分享的快樂）</td>
+                    <td>開心（自由進出遊玩）</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="washi-card is-paper" style="margin-top: var(--space-md);">
+                <h4 class="card-title">八段朗讀指導：用聲音高低表現氛圍轉變</h4>
+                <ul class="clean-list">
+                  <li><strong>第一、二段</strong>：用輕快的語氣，讀出花園帶給巨人與孩子們的快樂。</li>
+                  <li><strong>第三段（生氣）</strong>：用加重、強烈的語氣讀出：「花園是我的！你們怎麼可以跑進來呢？」</li>
+                  <li><strong>第四段（疑惑失望）</strong>：用懷疑、緩慢的語氣讀出：「美麗的花園為什麼被圍起來了呢？」</li>
+                  <li><strong>第五段</strong>：前半段緩慢讀出冷清樣貌，後半段漸強讀出巨人內心渴望。</li>
+                  <li><strong>第六段</strong>：輕快、上揚的音調讀出花園又熱鬧起來的興奮。</li>
+                  <li><strong>第七、八段</strong>：先感慨醒悟「沒有孩子們的笑聲，花園裡還有什麼快樂呢？」再以輕快開朗的聲音讀出與首段呼應的結局。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="washi-card">
+              <h4 class="card-title">跨文本比較與語文焦點延伸</h4>
+              <ul class="clean-list">
+                <li><strong>同故事不同版本對照（《台東故事讀寫趣》）</strong>：教師可提供奧斯卡‧王爾德原著，針對被刪減的情節內容進行閱讀比較，討論相同或不同訊息。</li>
+                <li><strong>SEL 心靈補給站</strong>：「釋懷挫折是一朵流動的雲，遮住一時的光，但擋不住我整片天空的光。」</li>
+                <li><strong>同義字構詞</strong>：「乾枯（乾＝沒有水分、枯＝沒有水分）」、「綻放（綻＝開展、放＝開展）」，課文中還有「美麗、愉悅、遊玩、冷清」，習作五第 1 小題補充「懶惰（懶、惰皆為懈怠）」。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 故事教學重點：故事階梯圖 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">04</span>故事教學重點：互動切換「故事階梯圖」與不可逆性</h3>
+          <div class="washi-card is-moss">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <div>
+                <h4 class="card-title" style="margin-bottom: 0;">故事階梯圖五階分析（課文 vs 習作五大題）</h4>
+                <p class="card-note" style="margin: 0;">檢視情節如何從「問題出現」推向「故事高潮」，並思考「巨人不在 → 回來築牆 → 小孩鑽洞 → 巨人拆牆」順序為何不能對調</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="stair-btn-giant" class="btn-secondary is-active" onclick="switchStaircase('giant')">課文《巨人的花園》</button>
+                <button type="button" id="stair-btn-farmer" class="btn-secondary" onclick="switchStaircase('farmer')">習作五《老農夫與三兄弟》</button>
+              </div>
+            </div>
+            <div id="staircase-container" class="staircase-grid"></div>
+          </div>
+        </div>
+
+        <!-- 5. 讀寫重點（兩個讀寫點分開呈現） -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">05</span>讀寫重點（分點拆解與課文／習作實例）</h3>
+
+          <!-- 讀寫點一 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（一）：設計「曲折情節」與看圖寫故事</h4>
+              <span class="rw-point-code">GRADE 03 · RW-POINT 01｜習作六《小兔子吃栗子》＋演出小劇場</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="quote-box">
+                  <span class="quote-label">習作六圖畫原句與對話實例（看圖寫故事）</span>
+                  <p class="quote-text">圖一（經過一）：「栗子殼好硬，我的門牙快斷了。」<br>圖二（經過二）：「我也來試試看孵栗子，讓栗子裂開。」「我也來試試看！」<br>圖三（困境持續）：「孵了好久，怎麼都沒有動靜？」<br>提示（結果）：「小兔子最後有沒有吃到栗子呢？」</p>
+                  <p class="quote-note">思路引導：故事中的問題，如果第一種方法（經過一：用牙齒咬）無法解決，就要換第二種方法（經過二：孵栗子）解決問題，讓情節產生曲折變化，寫出結局或看法。</p>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">寫作鷹架與「寫作自評表」四項檢核</h5>
+                <ul class="clean-list">
+                  <li><strong>課前演出小劇場</strong>：敘寫前先依據圖畫內容演出小劇場，模擬故事人物的心情與處境，留意人物的對話與情緒表現，更能寫出心聲。</li>
+                  <li><strong>寫作提示</strong>：加入「人物對話、動作或表情」，能讓故事更加生動。</li>
+                  <li><strong>四項寫作自評表（同儕互評修正）</strong>：
+                    <ol class="clean-list" style="margin-top: var(--space-xs);">
+                      <li>寫出主角和故事背景。</li>
+                      <li>寫出主角遇到的問題和解決方法（起因→經過一→經過二）。</li>
+                      <li>寫出人物的對話、動作或表情。</li>
+                      <li>寫出故事要告訴讀者的看法。</li>
+                    </ol>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 讀寫點二 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（二）：短句排比、擬人修辭、人物語氣與標點句型</h4>
+              <span class="rw-point-code">GRADE 03 · RW-POINT 02｜語文焦點＋習作二、三</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="quote-box">
+                  <span class="quote-label">課文原句｜短句排比對比與擬人修辭</span>
+                  <p class="quote-text">短句排比：「他們<strong>走過</strong>的地方，草綠了！<strong>跑過</strong>的地方，花開了！<strong>跳過</strong>的地方，小鳥飛來了！」<br>擬人（轉化）：「<strong>春天隨著孩子們的笑聲</strong>，又回到花園裡來了。」</p>
+                  <p class="quote-note">分析：三組「……過的地方，……了！」短句排比展現生機湧現的節奏；將春天擬人化，呼應「孩子帶來希望」的主題。</p>
+                </div>
+                <div class="quote-box">
+                  <span class="quote-label">課文原句｜人物語氣與情緒張力</span>
+                  <p class="quote-text">生氣質問：「花園是我的！你們怎麼可以跑進來呢？」<br>疑惑失望：「美麗的花園為什麼被圍起來了呢？」<br>醒悟反問：「沒有孩子們的笑聲，花園裡還有什麼快樂呢？」</p>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">句型「……免得……」與標點「間隔號」實例</h5>
+                <ul class="clean-list">
+                  <li><strong>目的句型「……免得……」</strong>：前半句寫所做的事，後半句接不想發生的事情。課本與活動例句：「我在書包裡放一把雨傘，免得突然下雨變成落湯雞。」（習作三大題觀察圖畫：媽媽幫花澆水，免得……）</li>
+                  <li><strong>間隔號口訣（習作二）</strong>：「一顆豆子圓又圓（‧），總是站在詞語間，分開姓氏和名字，區隔書名和篇名。」</li>
+                  <li><strong>間隔號實例</strong>：外國人名（奧斯卡‧王爾德、尼古拉‧哥白尼、阿爾伯特‧愛因斯坦、威廉‧莎士比亞）；原住民族人名（亞隆榮‧撒可努、莫那‧魯道、夏曼‧藍波安）；書名與篇名（《安徒生童話‧醜小鴨》、《伊索寓言‧太陽與北風》、《莊子‧逍遙遊》）。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 4: 四年級上學期 第11課《美食島》
+           ========================================================= -->
+      <section class="folio-page" id="page-4" data-page="4" aria-labelledby="page4-title">
+        <div class="page-header-block">
+          <div>
+            <p class="kicker">PAGE 04 · GRADE 04 SEMESTER 1 · LESSON 11</p>
+            <h2 class="page-title" id="page4-title">四年級上學期 第十一課《美食島》</h2>
+            <p class="page-subtitle">掌握「先喜後憂、樂悲串聯」的結構轉折與留白懸疑，透過第一人稱視角轉換培養同理心</p>
+          </div>
+          <div class="tag-row">
+            <span class="kiln-tag is-moss">環保童話（林世仁）</span>
+            <span class="kiln-tag">連結線索・發現轉折</span>
+            <span class="kiln-tag">海洋生態關懷</span>
+          </div>
+        </div>
+
+        <!-- 1. 教學目標 & 2. 教材分析 -->
+        <div class="section-block">
+          <div class="grid-2-asym">
+            <div>
+              <h3 class="section-heading"><span class="section-index">01</span>教學目標與學習定位</h3>
+              <div class="washi-card is-moss">
+                <p class="card-note">課程地圖定位：五年級上學期教冊明確指出四年級學生應具備的兩項關鍵閱讀知能，搭配本課讀寫焦點形成五項核心目標：</p>
+                <ol class="clean-list">
+                  <li><strong>觀察文章內容，連結線索</strong>：熟悉連結策略，細讀文章每個段落內容，找出與主題有相關聯的線索互相比對，梳理出事件脈絡或結果。</li>
+                  <li><strong>掌握故事結構並發現轉折安排</strong>：於中年級文本中學會找出影響故事結果的轉折處（由樂轉悲的關鍵轉折）。</li>
+                  <li><strong>解讀順敘法中的情緒對比與留白</strong>：辨識「先喜後憂、樂悲串聯」的結構對比，體會結尾「只問不答」的反思張力。</li>
+                  <li><strong>第一人稱視角轉換與同理心</strong>：藉由「寫作小書房」化身為小燈籠魚，體會海洋生物吞食塑膠微粒的無助處境。</li>
+                  <li><strong>掌握特徵替代與語言節奏技巧</strong>：欣賞「借個名字來表達」、類疊、同義多變與破折號拉長聲音的表現效果。</li>
+                </ol>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="section-heading"><span class="section-index">02</span>教材分析</h3>
+              <div class="washi-card">
+                <ul class="clean-list">
+                  <li><strong>文體與作者</strong>：林世仁創作的環保童話。呼應《台東故事讀寫趣》所述：將環境保護的科普知識，以擬人體動物主角與幻想故事的形式傳遞給兒童。</li>
+                  <li><strong>故事脈絡與主題</strong>：寫大海裡「忽然」出現一座廣闊的島，海洋動物誤以為是「美食島」並大享美食；隨後小燈籠魚吃下「浮游生物」卻沉不下去，海豚、海龜與海鳥接連被奇怪的「海藻」纏住，進而揭示海洋塑膠垃圾危機。</li>
+                  <li><strong>寫作特色總覽</strong>：先用海洋生物熟悉的食物名稱（「美食島」、「浮游生物」、「海藻」、「水母」、「蝦子」）製造歡樂期待，再透過異常的身體反應揭露人造垃圾的威脅，反差強烈而發人深省。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 教學內容 & 4. 故事教學重點 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">03</span>教學內容與故事教學重點：「先喜後憂」轉折與前後「未知」照應</h3>
+          <div class="grid-2-equal">
+            <div class="washi-card is-paper">
+              <h4 class="card-title">結構三部曲：樂悲串聯與結尾留白</h4>
+              <ul class="clean-list">
+                <li><strong>開頭懸念（未知降臨）</strong>：以「大海裡，<strong>忽然</strong>出現了一座廣闊的島！」引發讀者好奇，開啟海洋動物尋訪美食的歡樂序幕。</li>
+                <li><strong>中段轉折點（由樂轉悲）</strong>：以<strong>小燈籠魚吃下「浮游生物」卻沉不下去</strong>作為全篇由喜轉憂的關鍵轉折；緊接著海豚、海龜與海鳥接連被奇怪的「海藻」纏住，氣氛轉為灰暗沉重。</li>
+                <li><strong>結尾留白（只問不答）</strong>：以「星星在天上閃哪閃，好像在問：『<strong>這座島，什麼時候才會消失呢？</strong>』」只問不答的懸疑留白收束全文，與開頭「忽然出現」前後皆以「未知」相照應。</li>
+              </ul>
+            </div>
+
+            <div class="washi-card">
+              <h4 class="card-title">課堂線索連結活動：破解「美食島」真相</h4>
+              <p class="card-note">引導學生運用四年級核心策略「觀察文章內容，連結線索」，比對各段異常現象</p>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table class="kiln-table">
+                  <thead>
+                    <tr>
+                      <th>故事中借用的名稱</th>
+                      <th>動物發生的異常線索</th>
+                      <th>推論真實的海洋垃圾</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>水母</strong></td>
+                      <td>漂浮透明、外形相似而被誤食</td>
+                      <td>塑膠袋</td>
+                    </tr>
+                    <tr>
+                      <td><strong>蝦子</strong></td>
+                      <td>彎曲堅硬的食具外形</td>
+                      <td>塑膠湯匙</td>
+                    </tr>
+                    <tr>
+                      <td><strong>浮游生物</strong></td>
+                      <td>小燈籠魚吃下後「沉不下去」</td>
+                      <td>塑膠微粒</td>
+                    </tr>
+                    <tr>
+                      <td><strong>奇怪的海藻</strong></td>
+                      <td>接連纏住海豚、海龜與海鳥</td>
+                      <td>海洋垃圾與纏繞物</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 讀寫重點（三個讀寫點分開呈現） -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">04</span>讀寫重點（分點拆解與課文／寫作小書房實例）</h3>
+
+          <!-- 讀寫點一 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（一）：特徵替代描寫——「借個名字來表達」</h4>
+              <span class="rw-point-code">GRADE 04 · RW-POINT 01｜觀察特徵與語彙替換</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="quote-box">
+                  <span class="quote-label">文本代表實例｜借名對照</span>
+                  <p class="quote-text">以海洋動物認知中的自然生物名稱替代人造垃圾：<br>「水母」＝塑膠袋 ／ 「蝦子」＝湯匙<br>「浮游生物」＝塑膠微粒 ／ 「海藻」＝纏住動物的垃圾</p>
+                  <p class="quote-note">分析：作者不直接寫出「塑膠袋」或「湯匙」，而是站在海洋生物的視角，借用外觀特徵相似的「水母」、「蝦子」來命名，讓讀者從動物的錯認中產生震撼與反思。</p>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">課堂寫作遷移引導</h5>
+                <ul class="clean-list">
+                  <li><strong>步驟一（線索比對）</strong>：請學生找出文本中被「借名」的詞語，討論兩個物品之間有何外形、質感或漂浮狀態的共通特徵。</li>
+                  <li><strong>步驟二（特徵替代寫作）</strong>：練習從特定角色（如小鳥、螞蟻或小魚）的眼睛觀察人類物品，學習「不直接說出原名，借用相似事物的名字來描寫」的陌生化寫作技巧。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 讀寫點二 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（二）：「先喜後憂」轉折與第一人稱視角轉換（同理心練習）</h4>
+              <span class="rw-point-code">GRADE 04 · RW-POINT 02｜寫作小書房｜表情、動作加語言</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="quote-box">
+                  <span class="quote-label">課文原句｜開頭懸念與結尾留白照應</span>
+                  <p class="quote-text">開頭：「大海裡，忽然出現了一座廣闊的島！」<br>結尾：「星星在天上閃哪閃，好像在問：『這座島，什麼時候才會消失呢？』」</p>
+                  <p class="quote-note">分析：開頭與結尾前後以「未知」呼應，將情節的「先喜後憂」收束在一個只問不答、發人深省的提問之中。</p>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">寫作小書房實例：化身小燈籠魚</h5>
+                <ul class="clean-list">
+                  <li><strong>人稱轉換設計</strong>：當故事在中段轉為灰暗悲傷時，「寫作小書房」引導學生<strong>化身為小燈籠魚</strong>，將原本的第三人稱敘事改以<strong>第一人稱「我」</strong>重新詮釋該段落。</li>
+                  <li><strong>人物刻畫結合</strong>：要求學生在改寫中加入「表情、動作與語言」描寫，具體傳達小燈籠魚吞食塑膠微粒後浮在海面、回不了海底之家的驚慌與無助，深化環境同理心。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 讀寫點三 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（三）：類疊、同義多變與破折號拉長聲音</h4>
+              <span class="rw-point-code">GRADE 04 · RW-POINT 03｜語言節奏與標點修辭</span>
+            </div>
+            <div class="rw-split">
+              <div class="washi-card is-paper">
+                <h5 class="card-title">詞彙與修辭運用</h5>
+                <ul class="clean-list">
+                  <li><strong>類疊修辭</strong>：透過字詞或語句的重複出現，強化動物們發現美食島的熱鬧動感，以及後續災難接連發生的急迫感。</li>
+                  <li><strong>同義多變</strong>：在同一情節推進中變換相近意思的詞彙，避免敘述單調重複，豐富文章的語彙層次。</li>
+                </ul>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">破折號（——）的聲音與停頓效果</h5>
+                <ul class="clean-list">
+                  <li><strong>標點表現力</strong>：運用破折號拉長聲音，在朗讀與書寫時營造語氣的延長、轉折或懸疑停頓，呼應「美食島」從驚呼歡喜到無奈嘆息的情緒落差。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 5: 五年級上學期 第11課《耶誕禮物》
+           ========================================================= -->
+      <section class="folio-page" id="page-5" data-page="5" aria-labelledby="page5-title">
+        <div class="page-header-block">
+          <div>
+            <p class="kicker">PAGE 05 · GRADE 05 SEMESTER 1 · LESSON 11</p>
+            <h2 class="page-title" id="page5-title">五年級上學期 第十一課《耶誕禮物》</h2>
+            <p class="page-subtitle">打開歐‧亨利短篇小說世界：單線隱伏與驚奇結局、線索推論人物情緒，並進階至「藉物抒情」</p>
+          </div>
+          <div class="tag-row">
+            <span class="kiln-tag is-moss">記敘文本（短篇小說）</span>
+            <span class="kiln-tag">歐‧亨利原著・林良改寫</span>
+            <span class="kiln-tag">家E7・品E1・生E5・閱E4</span>
+          </div>
+        </div>
+
+        <!-- 1. 教學目標 & 課程地圖 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">01</span>教學目標與課程地圖縱向銜接</h3>
+          <div class="grid-2-asym">
+            <div class="washi-card is-moss">
+              <h4 class="card-title">認知、技能、情意三維學習目標</h4>
+              <ul class="clean-list">
+                <li><strong>學習重點（A1、B1）</strong>：從歐‧亨利對人物、情節生動細膩的描寫，打開精采的小說世界；發現贈送禮物真正的意義。</li>
+                <li><strong>認知目標</strong>：掌握文中隱含的主題，了解贈送禮物的意義；了解小說的三要素（人物塑造、場景、情節安排），並知道出人意料的轉折結局是作者的寫作特色。</li>
+                <li><strong>技能目標</strong>：學習從<strong>表情、動作、言語</strong>的線索，讀出人物的情緒，並運用在寫作中。</li>
+                <li><strong>情意目標</strong>：了解家人所需並為其付出的幸福之道；欣賞短篇小說的創作手法，進而喜愛閱讀小說。</li>
+              </ul>
+            </div>
+
+            <div class="washi-card">
+              <h4 class="card-title">課程地圖：從過去所學到六年級銜接</h4>
+              <ul class="clean-list">
+                <li><strong>先備知能（學生已學）</strong>：三上「以事件具體表達感受及書寫人物」、四上「觀察文章內容，連結線索」與「掌握故事結構並發現轉折安排」。</li>
+                <li><strong>本課教點（學生應學）</strong>：認識小說的文學特色（預測提問）、學習推論及書寫人物情緒、發現人們贈禮的真義（寫出「一份特別的禮物」真心誠意）。</li>
+                <li><strong>未來學習（學生將學）</strong>：六年級創作生動故事並安排流暢情節與精采轉折；將同理心推展至生活經驗外的人事物。</li>
+                <li><strong>跨域統整</strong>：結合藝術領域音樂課認識耶誕節典故與相關歌曲，並結合創作或表演藝術製作耶誕禮物。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 教材分析 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">02</span>教材分析（文體、大意、主旨與生字新詞）</h3>
+          <div class="grid-2-equal">
+            <div class="washi-card">
+              <h4 class="card-title">大意與主旨</h4>
+              <p class="prose"><strong>課文大意：</strong>耶誕節要到了，黛拉想要送耶誕禮物給吉姆，可是沒有錢。所以黛拉賣掉長髮，買了一條白金錶鍊要送給吉姆。沒想到，吉姆為了送黛拉梳子，賣掉了金錶。雖然兩個人的禮物都派不上用場，但彼此為對方著想的心意，才是最棒的耶誕禮物。</p>
+              <p class="prose" style="margin-bottom: 0;"><strong>主旨：</strong>彼此的關心和愛，才是最棒的禮物。</p>
+            </div>
+            <div class="washi-card is-paper">
+              <h4 class="card-title">本課生字（18 字）與新詞（15 詞）</h4>
+              <p class="card-note">生字（18 字）</p>
+              <div class="vocab-chips" style="margin-bottom: var(--space-md);">
+                <span class="char-chip">瀑</span><span class="char-chip">垂</span><span class="char-chip">財</span>
+                <span class="char-chip">炫</span><span class="char-chip">黯</span><span class="char-chip">錶</span>
+                <span class="char-chip">衛</span><span class="char-chip">鬍</span><span class="char-chip">盈</span>
+                <span class="char-chip">逝</span><span class="char-chip">貨</span><span class="char-chip">司</span>
+                <span class="char-chip">禱</span><span class="char-chip">帝</span><span class="char-chip">訝</span>
+                <span class="char-chip">恍</span><span class="char-chip">悟</span><span class="char-chip">昂</span>
+              </div>
+              <p class="card-note">新詞：瀑布、財富、炫耀、黯然失色、金錶、守衛、吹鬍子、輕盈、飛逝、百貨公司、禱告、上帝、驚訝、恍然大悟、昂貴</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 & 4. 教學內容與故事教學重點 -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">03</span>教學內容與故事教學重點：歐‧亨利式「單線隱伏、雙線揭曉」</h3>
+          <div class="grid-2-equal">
+            <div class="washi-card is-moss">
+              <h4 class="card-title">短篇小說結構特色與「驚奇結局」</h4>
+              <ul class="clean-list">
+                <li><strong>單線敘述隱伏</strong>：全篇以第三人稱單線緊跟<strong>黛拉的視角</strong>推進情節（籌錢、賣髮、挑選白金錶鍊），刻意避開吉姆買禮物的過程。</li>
+                <li><strong>懸疑保留張力</strong>：保留吉姆進門時「驚訝得說不出話」的懸疑段落，可搭配<strong>預測提問教學</strong>讓學生根據線索猜測原因。</li>
+                <li><strong>雙線揭曉轉折</strong>：直到最後才揭曉雙方為彼此捨棄最珍愛之物（長髮換錶鍊、金錶換梳子），造就出人意料的「歐‧亨利式結尾」。</li>
+              </ul>
+            </div>
+            <div class="washi-card">
+              <h4 class="card-title">發現贈禮的真義（文本核心對話）</h4>
+              <div class="quote-box" style="margin-top: 0;">
+                <span class="quote-label">關鍵對話｜點破贈禮真諦</span>
+                <p class="quote-text">「誰說這些禮物沒有用？沒有這些禮物，我怎麼知道你是那麼的關心我？」</p>
+                <p class="quote-note">引導學生讀出隱含主題：兩份禮物在物質功能上雖暫時派不上用場，但彼此為對方著想的真心誠意與祝福，遠勝過物質享受。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 讀寫重點（三個讀寫點分開呈現） -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">04</span>讀寫重點（分點拆解與課文／習作實例）</h3>
+
+          <!-- 讀寫點一 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（一）：從「表情、動作、言語」間接推論與書寫人物情緒</h4>
+              <span class="rw-point-code">GRADE 05 · RW-POINT 01｜由讀到寫的心理線索法</span>
+            </div>
+            <div class="rw-split">
+              <div class="washi-card is-paper">
+                <h5 class="card-title">閱讀推論：不直接說破的情緒密碼</h5>
+                <ul class="clean-list">
+                  <li>引導學生觀察人物的外顯線索——<strong>表情、動作與言語</strong>，分析並推論角色當下的內心情緒，而非僅靠「他很難過」、「他很驚訝」等抽象情緒詞。</li>
+                  <li>例如：黛拉面對僅有一元八角七分時的舉動、賣髮前後的心理掙扎、吉姆進門看到短髮時定住不動且說不出話的神態與動作，都是值得細讀的推論線索。</li>
+                </ul>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">寫作仿作：用細節「演」出情緒</h5>
+                <ul class="clean-list">
+                  <li>教師引導學生在敘寫事件時，練習將內在的喜悅、失落或感動，轉化為可見的眼神表情、肢體動作與簡短對話。</li>
+                  <li>延續到本課寫作練習，當描寫收到禮物當下的心情時，要求必須具體融入人物的表情、動作與對話。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 讀寫點二 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（二）：誇張幽默假設的修辭張力（埃及豔后、所羅門王）</h4>
+              <span class="rw-point-code">GRADE 05 · RW-POINT 02｜襯托珍寶價值的對比筆法</span>
+            </div>
+            <div class="rw-split">
+              <div class="washi-card is-paper">
+                <h5 class="card-title">歷史典故與誇張對比</h5>
+                <p class="prose" style="margin-bottom: 0;">課文保留歐‧亨利原著幽默誇張的假設手法，藉「埃及豔后」的珠寶與「所羅門王」的財富作對比假設，烘托黛拉如瀑布般的長髮與吉姆家傳金錶是夫妻倆在貧困生活中最引以為傲的稀世珍寶。</p>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">如何放大後續轉折的感動</h5>
+                <p class="prose" style="margin-bottom: 0;">正因為先用誇張幽默將長髮與金錶的珍貴度推到極致，後半段兩人毅然割愛賣掉珍寶換取禮物的決定，才更顯得無私與震撼，讓學生體會「鋪陳」對小說轉折的重要性。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 讀寫點三 -->
+          <article class="rw-point-block">
+            <div class="rw-point-header">
+              <h4 class="rw-point-title">讀寫點（三）：從「寫物」進階到「藉物抒情」（習作六《一份特別的禮物》）</h4>
+              <span class="rw-point-code">GRADE 05 · RW-POINT 03｜小作家闖關單＋五段式寫作架構</span>
+            </div>
+            <div class="rw-split">
+              <div>
+                <div class="washi-card is-paper" style="margin-bottom: var(--space-md);">
+                  <h5 class="card-title">引起動機與「小作家闖關單」兩關鷹架</h5>
+                  <ul class="clean-list">
+                    <li><strong>引起動機</strong>：詢問學生「你曾經收過禮物嗎？是怎樣的禮物呢？」對照課文從挑選到送出禮物的細節描寫，點出使情節生動的寫作技巧。</li>
+                    <li><strong>第一關｜禮物萬花筒</strong>：寫下曾收過的禮物，可以是具體物品（如生日蛋糕），也可以是一種心情（如和家人一起出遊感受到的快樂）。可搭配賴馬《最棒的禮物》繪本導讀拓展發想範疇。</li>
+                    <li><strong>第二關｜珍貴的禮物</strong>：說明禮物對自己的重要性。教冊特別提醒：寫作重點應放在「與人的情感」上，引導思考相關事件，深入描寫回憶。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="washi-card is-paper">
+                <h5 class="card-title">習作六《一份特別的禮物》寫作架構</h5>
+                <p class="card-note">從中年級的「描寫物品」進階至高年級的「藉物抒情」</p>
+                <ol class="clean-list">
+                  <li><strong>開頭</strong>：交代收到這份禮物的背景與原因。</li>
+                  <li><strong>中段</strong>：描寫禮物的外觀、功能，以及收禮當下的情緒變化（融入「表情、動作、對話」描寫，具體烘托收到禮物時的喜悅與感恩），並結合與禮物相關的珍貴事件回憶。</li>
+                  <li><strong>結尾</strong>：抒發這份禮物對自己的深刻意義與感謝，點出禮物背後人與人的真摯情意。</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 6: 統整二到五年級的故事教學讀寫脈絡與社群共備
+           ========================================================= -->
+      <section class="folio-page" id="page-6" data-page="6" aria-labelledby="page6-title">
+        <div class="page-header-block">
+          <div>
+            <p class="kicker">PAGE 06 · SYNTHESIS &amp; PLC COLLABORATION</p>
+            <h2 class="page-title" id="page6-title">統整：二至五年級故事教學讀寫脈絡總覽與共備工作坊</h2>
+            <p class="page-subtitle">縱向對照各年級結構、人物與讀寫核心，提供備課社群檢核與共備紀錄</p>
+          </div>
+          <div class="tag-row">
+            <span class="kiln-tag is-moss">跨年級統整總表</span>
+            <span class="kiln-tag is-focal">銜接六年級故事創作</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 class="section-heading" style="margin-bottom: 0; border-bottom: none;"><span class="section-index">01</span>二至五年級第十一課讀寫脈絡對照總表</h3>
+            <div class="btn-row" role="group" aria-label="篩選強調向度">
+              <button type="button" id="filter-all" class="btn-secondary is-active" onclick="filterMatrix('all')">全部顯示</button>
+              <button type="button" id="filter-structure" class="btn-secondary" onclick="filterMatrix('structure')">聚焦故事結構</button>
+              <button type="button" id="filter-character" class="btn-secondary" onclick="filterMatrix('character')">聚焦人物刻畫</button>
+              <button type="button" id="filter-rw" class="btn-secondary" onclick="filterMatrix('rw')">聚焦讀寫遷移</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="kiln-table" id="synthesis-table">
+              <thead>
+                <tr>
+                  <th>年級與課名</th>
+                  <th data-col="structure">故事結構焦點</th>
+                  <th data-col="character">人物刻畫重點</th>
+                  <th data-col="rw">核心讀寫點與代表實例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>二上《遠方來的黑皮》</strong><br><button type="button" class="btn-secondary" style="margin-top: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="goToPage(2)">檢視詳頁</button></td>
+                  <td data-col="structure">線性四段式：<strong>開始 → 經過（1、2）→ 結果</strong>；搭配習作六《大花狗斑斑》故事順序重組。</td>
+                  <td data-col="character">觀察動物的<strong>外表</strong>與<strong>動作</strong>特色；配合興奮、滿足、著急等語氣美讀。</td>
+                  <td data-col="rw">1. 觀察創作板寫動物兩種特色（白大衣、黑面具、伸嘴找魚吃；小黃狗搖尾巴、吐舌頭）<br>2. 反義詞（寒冷／溫暖、歡樂／難過）對比與「串詞說故事」</td>
+                </tr>
+                <tr>
+                  <td><strong>三上《巨人的花園》</strong><br><button type="button" class="btn-secondary" style="margin-top: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="goToPage(3)">檢視詳頁</button></td>
+                  <td data-col="structure"><strong>故事階梯圖</strong>（開始 → 問題 → 高潮 → 解決 → 結果）與象徵寓意（圍牆、冷清、小洞）；對照習作五《老農夫與三兄弟》。</td>
+                  <td data-col="character">加入<strong>對話、動作、表情</strong>，先演小劇場揣摩心情與語氣。</td>
+                  <td data-col="rw">1. 習作六《小兔子吃栗子》「經過一、經過二」<strong>曲折情節</strong>與寫作自評表<br>2. 短句排比、擬人（「春天隨著孩子們的笑聲回來」）、間隔號與「……免得……」句型</td>
+                </tr>
+                <tr>
+                  <td><strong>四上《美食島》</strong><br><button type="button" class="btn-secondary" style="margin-top: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="goToPage(4)">檢視詳頁</button></td>
+                  <td data-col="structure">順敘法中的<strong>先喜後憂、樂悲串聯轉折</strong>（小燈籠魚沉不下去）與結尾「只問不答」<strong>留白懸疑</strong>，前後「未知」照應。</td>
+                  <td data-col="character">表情動作加語言；「寫作小書房」<strong>第一人稱視角轉換</strong>（化身小燈籠魚培養同理心）。</td>
+                  <td data-col="rw">1. <strong>借個名字來表達</strong>（水母＝塑膠袋、蝦子＝湯匙、浮游生物＝塑膠微粒）<br>2. 先喜後憂轉折改寫<br>3. 類疊、同義多變與破折號拉長聲音</td>
+                </tr>
+                <tr>
+                  <td><strong>五上《耶誕禮物》</strong><br><button type="button" class="btn-secondary" style="margin-top: var(--space-xs); min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="goToPage(5)">檢視詳頁</button></td>
+                  <td data-col="structure">短篇小說：<strong>單線隱伏與雙線揭曉驚奇結局</strong>（歐‧亨利式轉折），搭配預測提問與贈禮真義探索。</td>
+                  <td data-col="character">從<strong>表情、動作、言語</strong>線索間接推論並書寫人物情緒，不直接點破心理詞。</td>
+                  <td data-col="rw">1. 表情、動作、言語間接寫情緒<br>2. 誇張幽默假設（埃及豔后、所羅門王）<br>3. <strong>藉物抒情</strong>（習作六《一份特別的禮物》五段式架構＋小作家闖關單）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">02</span>跨年級銜接展望（通往六年級獨立創作）</h3>
+          <div class="washi-card is-moss">
+            <p class="prose" style="margin-bottom: 0;">二至五年級透過循序漸進的結構拆解與讀寫遷移——從<strong>線性四段式</strong>、<strong>故事階梯圖曲折設計</strong>、<strong>樂悲轉折與視角同理</strong>，再到<strong>小說單線隱伏與藉物抒情</strong>——最終銜接六年級的<strong>完整故事創作</strong>（巧妙塑造人物形象、安排流暢故事與精采轉折），並將閱讀所培養的同理心，推展至距離生活經驗較遠的人事物，願意善待他人並帶來溫暖力量。</p>
+          </div>
+        </div>
+
+        <!-- 備課社群互動檢核與筆記（含狀態持久化） -->
+        <div class="section-block">
+          <h3 class="section-heading"><span class="section-index">03</span>教師備課社群（PLC）共備檢核與筆記區</h3>
+          <div class="grid-2-asym">
+            <div class="washi-card is-paper">
+              <h4 class="card-title">跨年級備課檢核清單</h4>
+              <p class="card-note">勾選後會自動保存於本次學習工作區，協助社群共備對焦：</p>
+              <div style="display: grid; gap: var(--space-sm);">
+                <label class="check-item">
+                  <input type="checkbox" id="chk-g2" onchange="savePlcState()">
+                  <span><strong>二年級檢核</strong>：確認學生能依「開始→經過→結果」重述黑皮過冬，並用觀察創作板寫出動物外表與動作兩種特色。</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="chk-g3" onchange="savePlcState()">
+                  <span><strong>三年級檢核</strong>：設計看圖寫故事前的小劇場演練，確保學生在習作六寫出「經過一失敗→換經過二」的曲折情節與自評。</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="chk-g4" onchange="savePlcState()">
+                  <span><strong>四年級檢核</strong>：引導學生找出「美食島」借名線索，並在寫作小書房完成第一人稱「小燈籠魚」同理心視角轉換。</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="chk-g5" onchange="savePlcState()">
+                  <span><strong>五年級檢核</strong>：搭配預測提問解讀歐‧亨利式結局，引導學生透過小作家闖關單從「寫物」進階至「藉物抒情」。</span>
+                </label>
+              </div>
+              <div id="plc-progress-text" class="feedback-banner" style="margin-top: var(--space-md);">尚未勾選檢核項目，請於共備研習時依序確認。</div>
+            </div>
+
+            <div class="washi-card">
+              <h4 class="card-title">社群共備筆記與教學調整建議</h4>
+              <div class="field-group">
+                <label for="plc-school-input" class="field-label">備課社群名稱／學年組別</label>
+                <input type="text" id="plc-school-input" class="kiln-input" placeholder="例如：五年級國語文領域共備社群" oninput="savePlcState()">
+              </div>
+              <div class="field-group">
+                <label for="plc-notes-input" class="field-label">縱向銜接觀察與課堂調整紀錄</label>
+                <textarea id="plc-notes-input" class="kiln-textarea" placeholder="記錄各年級讀寫鷹架銜接的觀察、班級學生常見迷思或差異化設計……" oninput="savePlcState()"></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-primary" onclick="exportPlcNotes()">匯出共備紀錄（TXT）</button>
+                <button type="button" id="reset-plc-btn" class="btn-secondary" onclick="resetPlcData(this)">清除共備紀錄</button>
+              </div>
+              <p id="plc-save-status" class="card-note" style="margin-top: var(--space-sm); margin-bottom: 0;">目前尚未填寫筆記；輸入後將自動保存。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Sequential Page Switcher -->
+      <div class="pager-bar" aria-label="分頁上下頁切換">
+        <button type="button" id="prev-page-btn" class="btn-secondary" onclick="stepPage(-1)">← 上一頁</button>
+        <span id="pager-status" class="pager-status">第 01 / 06 頁｜總說脈絡</span>
+        <button type="button" id="next-page-btn" class="btn-primary" onclick="stepPage(1)">下一頁 →</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>資料來源：國小國語二上《遠方來的黑皮》、三上《巨人的花園》教冊與習作、四上讀寫教學整理、五上《耶誕禮物》教師手冊及《台東故事讀寫趣》研習簡報。</span>
+      <span>國小國語文領域備課社群教學研究手冊</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PAGE_TITLES = [
+      `總說脈絡`,
+      `二上・遠方來的黑皮`,
+      `三上・巨人的花園`,
+      `四上・美食島`,
+      `五上・耶誕禮物`,
+      `統整與共備`
+    ];
+
+    const SPECTRUM_DATA = {
+      2: {
+        title: `二上《遠方來的黑皮》：建立時間順序與動物觀察`,
+        body: `以「開始 → 經過 1 → 經過 2 → 結果」整理事件脈絡，結合「觀察創作板」描寫外表與動作，並透過反義詞對比進行四段式串詞說故事。`
+      },
+      3: {
+        title: `三上《巨人的花園》：故事階梯圖與曲折情節設計`,
+        body: `運用五階故事階梯圖分析問題與高潮，在看圖寫故事《小兔子吃栗子》中強調「經過一失敗後換經過二」的曲折設計，並融入短句排比與擬人修辭。`
+      },
+      4: {
+        title: `四上《美食島》：先喜後憂轉折與第一人稱視角轉換`,
+        body: `掌握「樂悲串聯」的轉折與結尾只問不答留白，破解「水母＝塑膠袋、蝦子＝湯匙」借名線索，並在寫作小書房化身為小燈籠魚練習同理心。`
+      },
+      5: {
+        title: `五上《耶誕禮物》：歐‧亨利式驚奇結局與藉物抒情`,
+        body: `聚焦單線敘述隱伏與雙線真相揭曉，學習從「表情、動作、言語」間接推論並書寫情緒，進階完成習作六《一份特別的禮物》藉物抒情。`
+      }
+    };
+
+    const STAIRCASE_DATA = {
+      giant: [
+        { step: `1. 開始`, text: `巨人蓋了一座美麗花園，春天的時候開滿美麗的花，孩子們常來遊玩。` },
+        { step: `2. 問題出現`, text: `巨人認為孩子們闖入私人空間，築起高高的圍牆趕走孩子，花園進入漫長寒冬。` },
+        { step: `3. 故事高潮`, text: `孩子們從圍牆上的小洞鑽進花園，草綠了、花開了、小鳥飛來了，花園又熱鬧起來。` },
+        { step: `4. 解決方法`, text: `巨人恍然大悟沒有孩子的笑聲就不會有快樂，決定親手拆掉圍牆。` },
+        { step: `5. 結果`, text: `春天隨著孩子們的笑聲回到花園裡，巨人領悟分享才能帶給自己和他人快樂。` }
+      ],
+      farmer: [
+        { step: `1. 開始`, text: `老農夫與三個兒子。` },
+        { step: `2. 問題出現`, text: `老農夫擔心自己死後，三個兒子太懶惰會養不活自己而餓死。` },
+        { step: `3. 故事高潮`, text: `老農夫跟三兄弟說田裡有寶物後，就死了。` },
+        { step: `4. 解決方法`, text: `三兄弟在田裡找不到寶物，只找到種子，就學爸爸在田裡撒種子耕種。` },
+        { step: `5. 結果`, text: `田裡冒出小苗，三兄弟發現寶物就是努力耕種的成果（勤勞是成功的要素）。` }
+      ]
+    };
+
+    const G2_CORRECT_ORDER = [
+      { id: 1, stage: `開始`, text: `大花狗斑斑在路上撿到一根骨頭。` },
+      { id: 2, stage: `經過 1`, text: `斑斑看到其他狗，擔心骨頭被偷走。` },
+      { id: 3, stage: `經過 2`, text: `斑斑走過橋時，看到河裡的狗也咬著一根骨頭。` },
+      { id: 4, stage: `結果`, text: `斑斑想要多吃一根骨頭，張開嘴對河裡的狗大叫，嘴裡的骨頭就掉進河裡了。` }
+    ];
+
+    let g2CurrentItems = [
+      G2_CORRECT_ORDER[2],
+      G2_CORRECT_ORDER[0],
+      G2_CORRECT_ORDER[3],
+      G2_CORRECT_ORDER[1]
+    ];
+
+    let currentPage = 1;
+    let isAllPagesMode = false;
+    let currentSpectrumGrade = 2;
+
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > 6) return;
+      currentPage = pageNum;
+
+      if (isAllPagesMode) {
+        isAllPagesMode = false;
+        document.body.classList.remove('is-all-pages');
+        const toggleBtn = document.getElementById('toggle-all-btn');
+        const toggleLabel = document.getElementById('toggle-all-label');
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'false');
+        if (toggleLabel) toggleLabel.textContent = `切換為全覽講義模式`;
+      }
+
+      for (let i = 1; i <= 6; i++) {
+        const sec = document.getElementById(`page-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        if (sec) {
+          if (i === currentPage) {
+            sec.classList.add('is-visible');
+          } else {
+            sec.classList.remove('is-visible');
+          }
+        }
+        if (tab) {
+          const active = i === currentPage;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+      const statusEl = document.getElementById('pager-status');
+      if (prevBtn) prevBtn.disabled = currentPage === 1;
+      if (nextBtn) nextBtn.disabled = currentPage === 6;
+      if (statusEl) {
+        const padded = String(currentPage).padStart(2, '0');
+        statusEl.textContent = `第 ${padded} / 06 頁｜${PAGE_TITLES[currentPage - 1]}`;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      persistState();
+    }
+
+    function stepPage(delta) {
+      goToPage(currentPage + delta);
+    }
+
+    function toggleAllPages() {
+      isAllPagesMode = !isAllPagesMode;
+      document.body.classList.toggle('is-all-pages', isAllPagesMode);
+      const toggleBtn = document.getElementById('toggle-all-btn');
+      const toggleLabel = document.getElementById('toggle-all-label');
+      if (toggleBtn) toggleBtn.setAttribute('aria-pressed', isAllPagesMode ? 'true' : 'false');
+      if (toggleLabel) {
+        toggleLabel.textContent = isAllPagesMode ? `返回分頁閱讀模式` : `切換為全覽講義模式`;
+      }
+      persistState();
+    }
+
+    function handleSpectrumKey(event, grade) {
+      if (event && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        selectSpectrumGrade(grade);
+      }
+    }
+
+    function selectSpectrumGrade(grade) {
+      currentSpectrumGrade = grade;
+      const data = SPECTRUM_DATA[grade];
+      if (!data) return;
+
+      [2, 3, 4, 5].forEach((g) => {
+        const dot = document.getElementById(`spec-dot-${g}`);
+        const txt = document.getElementById(`spec-txt-${g}`);
+        if (dot) {
+          dot.setAttribute('fill', g === grade ? 'var(--secondary)' : 'var(--surface-container-low)');
+        }
+        if (txt) {
+          txt.setAttribute('fill', g === grade ? 'var(--on-primary)' : 'var(--on-surface)');
+        }
+      });
+
+      const titleEl = document.getElementById('spec-detail-title');
+      const bodyEl = document.getElementById('spec-detail-body');
+      const jumpBtn = document.getElementById('spec-jump-btn');
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (jumpBtn) {
+        jumpBtn.onclick = function() { goToPage(grade); };
+      }
+    }
+
+    function renderG2Order() {
+      const container = document.getElementById('g2-order-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      g2CurrentItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'order-item';
+
+        const badge = document.createElement('span');
+        badge.className = 'order-badge';
+        badge.textContent = `順序 ${idx + 1}`;
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = item.text;
+
+        const actions = document.createElement('div');
+        actions.className = 'order-actions';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'icon-btn';
+        upBtn.textContent = `上移`;
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = function() { moveG2Item(idx, -1); };
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'icon-btn';
+        downBtn.textContent = `下移`;
+        downBtn.disabled = idx === g2CurrentItems.length - 1;
+        downBtn.onclick = function() { moveG2Item(idx, 1); };
+
+        actions.appendChild(upBtn);
+        actions.appendChild(downBtn);
+        row.appendChild(badge);
+        row.appendChild(textSpan);
+        row.appendChild(actions);
+        container.appendChild(row);
+      });
+    }
+
+    function moveG2Item(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= g2CurrentItems.length) return;
+      const temp = g2CurrentItems[index];
+      g2CurrentItems[index] = g2CurrentItems[target];
+      g2CurrentItems[target] = temp;
+      renderG2Order();
+      const fb = document.getElementById('g2-order-feedback');
+      if (fb) fb.hidden = true;
+    }
+
+    function checkG2Order() {
+      const fb = document.getElementById('g2-order-feedback');
+      if (!fb) return;
+      const isCorrect = g2CurrentItems.every((item, idx) => item.id === idx + 1);
+      fb.hidden = false;
+      if (isCorrect) {
+        fb.classList.remove('is-warn');
+        fb.textContent = `順序完全正確！脈絡為：開始（撿到骨頭）→ 經過 1（擔心被偷）→ 經過 2（橋上見倒影）→ 結果（張嘴大叫骨頭掉進河裡），故事告訴我們「不可以貪心」。`;
+      } else {
+        fb.classList.add('is-warn');
+        fb.textContent = `順序尚未符合因果喔！提示：先找到事件「開始」（斑斑撿到骨頭），再想想為何經過橋時會看到河裡的狗。`;
+      }
+    }
+
+    function resetG2Order() {
+      g2CurrentItems = [
+        G2_CORRECT_ORDER[2],
+        G2_CORRECT_ORDER[0],
+        G2_CORRECT_ORDER[3],
+        G2_CORRECT_ORDER[1]
+      ];
+      renderG2Order();
+      const fb = document.getElementById('g2-order-feedback');
+      if (fb) fb.hidden = true;
+    }
+
+    function switchStaircase(mode) {
+      const container = document.getElementById('staircase-container');
+      const btnGiant = document.getElementById('stair-btn-giant');
+      const btnFarmer = document.getElementById('stair-btn-farmer');
+      if (!container) return;
+
+      if (btnGiant) btnGiant.classList.toggle('is-active', mode === 'giant');
+      if (btnFarmer) btnFarmer.classList.toggle('is-active', mode === 'farmer');
+
+      const steps = STAIRCASE_DATA[mode] || STAIRCASE_DATA.giant;
+      container.innerHTML = '';
+      steps.forEach((s, idx) => {
+        const card = document.createElement('div');
+        card.className = idx === 2 ? 'stair-step step-3' : 'stair-step';
+        const label = document.createElement('div');
+        label.className = 'stair-label';
+        label.textContent = s.step;
+        const body = document.createElement('div');
+        body.style.fontSize = '0.9rem';
+        body.textContent = s.text;
+        card.appendChild(label);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    }
+
+    function filterMatrix(dimension) {
+      ['all', 'structure', 'character', 'rw'].forEach((d) => {
+        const btn = document.getElementById(`filter-${d}`);
+        if (btn) btn.classList.toggle('is-active', d === dimension);
+      });
+
+      const table = document.getElementById('synthesis-table');
+      if (!table) return;
+      const cells = table.querySelectorAll('td[data-col], th[data-col]');
+      cells.forEach((cell) => {
+        const col = cell.getAttribute('data-col');
+        cell.classList.remove('is-highlighted');
+        if (dimension === 'all') {
+          cell.style.opacity = '1';
+        } else if (col === dimension) {
+          cell.style.opacity = '1';
+          if (cell.tagName === 'TD') cell.classList.add('is-highlighted');
+        } else {
+          cell.style.opacity = '0.4';
+        }
+      });
+    }
+
+    function updatePlcProgressUI() {
+      const ids = ['chk-g2', 'chk-g3', 'chk-g4', 'chk-g5'];
+      let checkedCount = 0;
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.checked) checkedCount++;
+      });
+      const textEl = document.getElementById('plc-progress-text');
+      if (!textEl) return;
+      if (checkedCount === 0) {
+        textEl.textContent = `尚未勾選檢核項目，請於共備研習時依序確認。`;
+      } else if (checkedCount < 4) {
+        textEl.textContent = `已完成 ${checkedCount} / 4 個年級的讀寫教學檢核。`;
+      } else {
+        textEl.textContent = `已完成全部 4 個年級（二至五年級）故事讀寫備課檢核！`;
+      }
+    }
+
+    function gatherState() {
+      const schoolEl = document.getElementById('plc-school-input');
+      const notesEl = document.getElementById('plc-notes-input');
+      return {
+        currentPage: currentPage,
+        isAllPagesMode: isAllPagesMode,
+        checks: {
+          g2: Boolean(document.getElementById('chk-g2')?.checked),
+          g3: Boolean(document.getElementById('chk-g3')?.checked),
+          g4: Boolean(document.getElementById('chk-g4')?.checked),
+          g5: Boolean(document.getElementById('chk-g5')?.checked)
+        },
+        schoolName: schoolEl ? schoolEl.value : '',
+        notes: notesEl ? notesEl.value : ''
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(gatherState());
+        } catch (err) {
+          // Ignore transient host persistence errors
+        }
+      }
+    }
+
+    async function savePlcState() {
+      updatePlcProgressUI();
+      const statusEl = document.getElementById('plc-save-status');
+      if (statusEl) {
+        statusEl.textContent = `共備進度與筆記已自動保存。`;
+      }
+      await persistState();
+    }
+
+    function exportPlcNotes() {
+      const state = gatherState();
+      const lines = [
+        `國小二至五年級故事教學與讀寫脈絡備課紀錄`,
+        `========================================`,
+        `備課社群：${state.schoolName || '未填寫'}`,
+        ``,
+        `【跨年級檢核狀態】`,
+        `- 二上《遠方來的黑皮》：${state.checks.g2 ? '已完成檢核' : '待檢核'}`,
+        `- 三上《巨人的花園》：${state.checks.g3 ? '已完成檢核' : '待檢核'}`,
+        `- 四上《美食島》：${state.checks.g4 ? '已完成檢核' : '待檢核'}`,
+        `- 五上《耶誕禮物》：${state.checks.g5 ? '已完成檢核' : '待檢核'}`,
+        ``,
+        `【縱向銜接觀察與課堂調整紀錄】`,
+        state.notes || `（尚未填寫共備筆記）`
+      ];
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'story-reading-writing-plc-notes.txt'
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'story-reading-writing-plc-notes.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      const statusEl = document.getElementById('plc-save-status');
+      if (statusEl) statusEl.textContent = `已匯出共備紀錄檔（story-reading-writing-plc-notes.txt）。`;
+    }
+
+    async function resetPlcData(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認清除`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清除共備紀錄`;
+
+      ['chk-g2', 'chk-g3', 'chk-g4', 'chk-g5'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      const schoolEl = document.getElementById('plc-school-input');
+      const notesEl = document.getElementById('plc-notes-input');
+      if (schoolEl) schoolEl.value = '';
+      if (notesEl) notesEl.value = '';
+
+      updatePlcProgressUI();
+      const statusEl = document.getElementById('plc-save-status');
+      if (statusEl) statusEl.textContent = `已清除所有共備勾選與筆記紀錄。`;
+      await persistState();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (isAllPagesMode) return;
+      if (e.key === 'ArrowRight') {
+        stepPage(1);
+      } else if (e.key === 'ArrowLeft') {
+        stepPage(-1);
+      }
+    });
+
+    async function initApp() {
+      renderG2Order();
+      switchStaircase('giant');
+      selectSpectrumGrade(2);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.checks) {
+              const g2 = document.getElementById('chk-g2');
+              const g3 = document.getElementById('chk-g3');
+              const g4 = document.getElementById('chk-g4');
+              const g5 = document.getElementById('chk-g5');
+              if (g2) g2.checked = Boolean(saved.checks.g2);
+              if (g3) g3.checked = Boolean(saved.checks.g3);
+              if (g4) g4.checked = Boolean(saved.checks.g4);
+              if (g5) g5.checked = Boolean(saved.checks.g5);
+            }
+            const schoolEl = document.getElementById('plc-school-input');
+            const notesEl = document.getElementById('plc-notes-input');
+            if (schoolEl && typeof saved.schoolName === 'string') schoolEl.value = saved.schoolName;
+            if (notesEl && typeof saved.notes === 'string') notesEl.value = saved.notes;
+            updatePlcProgressUI();
+
+            if (typeof saved.currentPage === 'number' && saved.currentPage >= 1 && saved.currentPage <= 6) {
+              goToPage(saved.currentPage);
+            }
+            if (saved.isAllPagesMode) {
+              toggleAllPages();
+            }
+          }
+        } catch (err) {
+          // Proceed with default state if host state unavailable
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
